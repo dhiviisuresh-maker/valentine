@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Will You Be Our Valentine? ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      border-radius: 20px;
+      padding: 30px;
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      z-index: 2;
+      position: relative;
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #444;
+      font-size: 1.1em;
+    }
+
+    .buttons {
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 12px 20px;
+      margin: 10px;
+      border: none;
+      border-radius: 30px;
+      font-size: 1em;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    .yes {
+      background: #e63946;
+      color: white;
+    }
+
+    .no {
+      background: #ddd;
+      color: #333;
+      position: relative;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 0.85em;
+      color: #777;
+    }
+
+    .custom {
+      margin-top: 20px;
+      padding: 10px;
+      border: 2px dashed #f4a261;
+      border-radius: 10px;
+      font-size: 0.9em;
+      color: #555;
+    }
+
+    /* ❤️ Falling hearts */
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 24px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+
+    /* 🎉 Confetti */
+    .confetti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: 50%;
+      left: 50%;
+      animation: explode 1s ease-out forwards;
+      z-index: 3;
+    }
+
+    @keyframes explode {
+      to {
+        transform: translate(var(--x), var(--y)) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    /* 🖼️ YES images */
+    .yes-images {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .yes-images img {
+      width: 145px;
+      height: 145px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card">
+    <h1>Hey ❤️</h1>
+    <p>We were wondering if you'd like to be our Valentine?</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">Yes 💖</button>
+      <button class="no" onmouseover="moveButton(this)">No 🙈</button>
+    </div>
+
+    <div class="custom" contenteditable="true">
+      ✨😋 We Love You a Latte 😘✨
+    </div>
+
+    <div class="footer">Made with love ~ Divii and Maek D Shah 💌</div>
+  </div>
+
+  <script>
+    /* ❤️ Continuous falling hearts */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+
+    /* 🎉 Confetti burst */
+    function createConfetti() {
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement("div");
+        confetti.className = "confetti";
+
+        const colors = ["#e63946", "#ffb703", "#fb8500", "#8ecae6", "#ff006e"];
+        confetti.style.backgroundColor =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.setProperty("--x", (Math.random() - 0.5) * 600 + "px");
+        confetti.style.setProperty("--y", (Math.random() - 0.5) * 600 + "px");
+
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 1000);
+      }
+    }
+
+    function yesClicked() {
+      createConfetti();
+
+      document.querySelector('.card').innerHTML = `
+        <h1>YAYAYAYAYAYAYAY!! 🥰</h1>
+        <p>You just made Our Valentine's Day extra special CUTIEEE💘</p>
+
+        <div class="yes-images">
+          <img src="pic1.jpeg" alt="Pic 1">
+          <img src="pic2.jpeg" alt="Pic 2">
+        </div>
+
+        <p>See you soon xoxo💕😉</p>
+      `;
+    }
+
+    function moveButton(btn) {
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+  </script>
+</body>
+</html>
